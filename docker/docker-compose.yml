@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: framework-performance-db
+    environment:
+      POSTGRES_DB: frameworkdb
+      POSTGRES_USER: benchmark
+      POSTGRES_PASSWORD: benchmark
+    ports:
+      - "5432:5432"
+    volumes:
+      - framework_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U benchmark -d frameworkdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  framework_postgres_data:
