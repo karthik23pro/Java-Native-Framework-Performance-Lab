@@ -1,0 +1,33 @@
+micronaut:
+  application:
+    name: micronaut-app
+
+datasources:
+  default:
+    url: jdbc:postgresql://localhost:5432/frameworkdb?options=-c%20TimeZone=UTC
+    driverClassName: org.postgresql.Driver
+    username: benchmark
+    password: benchmark
+
+jpa:
+  default:
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: none
+        jdbc:
+          time_zone: Asia/Kolkata
+
+flyway:
+  datasources:
+    default:
+      enabled: false
+
+netty:
+  default:
+    allocator:
+      max-order: 3
+
+server:
+  port: 8080
+

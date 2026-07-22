@@ -2,7 +2,6 @@ package com.performance.lab.springapp.employee;
 
 import jakarta.persistence.*;
 
-import java.math.BigDecimal;
 
 @Entity
 @Table(name = "employee")
@@ -18,8 +17,8 @@ public class Employee {
     @Column(nullable = false, length = 100)
     private String department;
 
-    @Column(nullable = false, precision = 12, scale = 2)
-    private BigDecimal salary;
+    @Column(nullable = false)
+    private Double salary;
 
     @Column(nullable = false, unique = true, length = 150)
     private String email;
@@ -51,11 +50,11 @@ public class Employee {
         this.department = department;
     }
 
-    public BigDecimal getSalary() {
+    public Double getSalary() {
         return salary;
     }
 
-    public void setSalary(BigDecimal salary) {
+    public void setSalary(Double salary) {
         this.salary = salary;
     }
 
